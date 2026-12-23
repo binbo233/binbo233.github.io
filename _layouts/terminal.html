@@ -1,0 +1,100 @@
+<!doctype html>
+{% include terminal-context.html %}
+<html lang="zh-CN" data-module="{{ terminal_id }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include seo.html %}
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="{{ '/images/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ '/assets/css/terminal.css' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/terminal/fonts/field-sc.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <script>try { var passage = JSON.parse(sessionStorage.getItem('binbo-passage')); if (passage && Date.now() - passage.time < 8000 && passage.path === location.pathname) { document.documentElement.dataset.arrival = passage.kind; } sessionStorage.removeItem('binbo-passage'); } catch (e) { /* Navigation also works without storage. */ }</script>
+  <script type="module" src="{{ '/assets/terminal/site.js' | relative_url }}"></script>
+</head>
+<body class="terminal{% if terminal_id == 'home' %} terminal--home{% endif %}">
+  <a class="skip-link" href="#content">跳转到正文</a>
+  <header class="terminal-topbar">
+    <a class="terminal-brand" href="{{ '/' | relative_url }}" aria-label="binbo 个人网站首页"><span class="brand-symbol">b.</span><span>BINBO<small>PERSONAL ARCHIVE</small></span></a>
+    <nav class="terminal-nav" aria-label="主导航">
+      {% for item in site.data.terminal.modules %}
+      <a href="{{ item.url | relative_url }}"{% if terminal_id == item.id %} aria-current="{% if terminal_is_detail %}true{% else %}page{% endif %}"{% endif %}><span class="nav-number">{{ item.number }}</span>{{ item.title }}</a>
+      {% endfor %}
+    </nav>
+    <div class="terminal-tools">
+      <button class="profile-trigger" type="button" aria-haspopup="dialog" aria-controls="personal-pass">{% include terminal-icon.html name='profile' %}<span>个人档案</span></button>
+      <button class="map-trigger" type="button" aria-haspopup="dialog" aria-controls="site-map">{% include terminal-icon.html name='compass' %}<span>全站导览</span></button>
+      <button class="motion-toggle" type="button" aria-pressed="false" title="切换减少动态效果">动效 <span>ON</span></button>
+    </div>
+  </header>
+
+  {% if terminal_id == 'home' %}
+  <main id="content" class="terminal-home" tabindex="-1">{{ content }}</main>
+  {% else %}
+  <aside class="terminal-rail" aria-label="栏目快捷入口">
+    <a href="{{ '/' | relative_url }}" aria-label="返回首页">{% include terminal-icon.html name='home' %}<small>总览</small></a>
+    {% for item in site.data.terminal.modules %}
+    <a href="{{ item.url | relative_url }}" aria-label="{{ item.title }}"{% if terminal_id == item.id %} aria-current="true"{% endif %}>{% include terminal-icon.html name=item.icon %}<small>{{ item.title }}</small></a>
+    {% endfor %}
+    <div class="rail-utilities"><button class="profile-trigger" type="button" aria-haspopup="dialog" aria-controls="personal-pass" aria-label="打开个人档案">{% include terminal-icon.html name='profile' %}</button><button class="map-trigger" type="button" aria-haspopup="dialog" aria-controls="site-map" aria-label="打开全站导览">{% include terminal-icon.html name='compass' %}</button><a href="{{ '/updates/' | relative_url }}" aria-label="关于更新">{% include terminal-icon.html name='cv' %}</a></div>
+    <span class="rail-label">BINBO / FIELD NOTES</span>
+  </aside>
+  <div class="terminal-workspace">
+    <div class="terminal-location">
+      <nav class="terminal-breadcrumbs" aria-label="当前位置">
+        <a href="{{ '/' | relative_url }}">总览</a><span>/</span>
+        {% if terminal_module %}{% if terminal_is_detail %}<a href="{{ terminal_module.url | relative_url }}">{{ terminal_module.title }}</a><span>/</span>{% endif %}{% endif %}
+        {% if page.url contains '/reading/' %}<a href="{{ '/projects/2025-09-30-aimer-lucky/' | relative_url }}">爱慕「一缕金」</a><span>/</span>{% endif %}
+        <span aria-current="page">{{ page.title | split: '｜' | first }}</span>
+      </nav>
+      <span class="terminal-status"><i></i> {{ terminal_module.english | default: 'INFORMATION' }}</span>
+    </div>
+
+    {% if terminal_module.children.size > 1 and terminal_id != 'cv' %}
+    <nav class="terminal-subnav" aria-label="{{ terminal_module.title }}子栏目">
+      <a href="{{ terminal_module.url | relative_url }}"{% unless terminal_is_detail %} aria-current="page"{% endunless %}>全部{{ terminal_module.title }}</a>
+      {% for child in terminal_module.children %}<a href="{{ child.url | relative_url }}"{% if page.url == child.url %} aria-current="page"{% endif %}>{{ child.title }}</a>{% endfor %}
+    </nav>
+    {% endif %}
+
+    <div class="terminal-document-grid">
+      <main id="content" class="terminal-document" tabindex="-1">
+        <header class="terminal-page-heading">
+          <p class="terminal-eyebrow"><span class="signal-mark"></span>{{ terminal_module.number | default: '00' }} / {{ terminal_module.english | default: 'INFORMATION' }}{% if terminal_is_detail %}<span class="detail-mark">DETAIL</span>{% endif %}</p>
+          <div class="terminal-title-row"><h1>{{ page.title }}</h1>{% if terminal_id == 'about' %}<img class="about-heading-avatar" src="{{ '/images/binbo-avatar.png' | relative_url }}" alt="binbo 的粉色头发女孩头像" width="112" height="112">{% endif %}</div>
+          {% if page.collection == 'portfolio' %}<p class="terminal-document-meta">{{ page.role }}<span>发布于 <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y.%m.%d' }}</time></span></p>{% endif %}
+          {% if page.collection == 'publications' %}<p class="terminal-document-meta">{{ page.venue }}<span>{{ page.date | date: '%Y.%m.%d' }}</span></p>{% endif %}
+        </header>
+        {% if terminal_id == 'about' %}<aside class="about-identity"><div><span class="terminal-eyebrow">PERSONNEL FILE / 001</span><strong>{{ site.author.name }}</strong><button class="profile-trigger" type="button" aria-haspopup="dialog" aria-controls="personal-pass">查看我的证件 ↗</button></div>{% include terminal-identity.html %}</aside>{% endif %}
+        <details class="mobile-index" hidden><summary>本页目录 <span>CONTENTS +</span></summary><nav data-mobile-index aria-label="移动端页内章节"></nav></details>
+        <article class="terminal-prose page__content" data-document-content>
+          {{ content }}
+        </article>
+        {% if page.tags %}<div class="portfolio-case__tags" aria-label="项目标签">{% for tag in page.tags %}<span>{{ tag }}</span>{% endfor %}</div>{% endif %}
+        {% if terminal_is_detail %}<a class="terminal-return" href="{{ terminal_module.url | relative_url }}">← 返回{{ terminal_module.title }}总览</a>{% endif %}
+      </main>
+      <aside class="document-index" aria-label="本页导航">
+        <div class="document-index__sticky">
+          <div class="index-file-mark" aria-hidden="true"><strong>{{ terminal_module.number | default: '00' }}</strong><span>{{ terminal_module.english | default: 'INFORMATION' }}</span><i></i></div>
+          <span class="terminal-eyebrow">ON THIS PAGE</span>
+          <p class="index-title">阅读索引</p>
+          <nav data-document-index aria-label="页内章节"></nav>
+          {% if page.url contains 'aimer-lucky' or page.url contains '/reading/' %}<a class="related-file" href="{{ '/reading/aimer-prayer-research/' | relative_url }}"><span>↳ 相关材料</span>祝祷相关洞察 ↗</a>{% endif %}
+          <div class="index-progress"><span data-reading-progress>0%</span><div><i data-progress-bar></i></div></div>
+          {% if terminal_module.children.size > 1 %}<div class="index-related"><p>同级档案 <span>{{ terminal_module.children.size }}</span></p>{% for child in terminal_module.children %}<a href="{{ child.url | relative_url }}">{{ child.title }} <span>↗</span></a>{% endfor %}</div>{% endif %}
+        </div>
+      </aside>
+    </div>
+  </div>
+  {% endif %}
+
+  <footer class="terminal-footer">
+    <span>© {{ site.time | date: '%Y' }} binbo <span class="footer-dot">/</span> 保持好奇，继续出发。</span>
+    <nav aria-label="网站信息"><a href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener">GITHUB ↗</a><a href="{{ site.author.orcid }}" target="_blank" rel="noopener">ORCID ↗</a><a href="{{ '/updates/' | relative_url }}">关于更新</a><a href="{{ '/credits/' | relative_url }}">设计与鸣谢</a></nav>
+  </footer>
+  {% include terminal-map.html %}
+  {% include terminal-profile.html %}
+  <dialog class="image-viewer" aria-label="图片大图查看"><header class="viewer-toolbar"><span data-viewer-count>01 / 01</span><div><button type="button" class="viewer-previous" aria-label="上一张图片">←</button><button type="button" class="viewer-next" aria-label="下一张图片">→</button><button type="button" class="viewer-close" aria-label="关闭图片">×</button></div></header><img alt=""><p></p></dialog>
+  <div class="passage-gate" aria-hidden="true"><div class="passage-band"><span>BINBO / PERSONAL ARCHIVE</span><b data-passage-label>FIELD NOTES</b><i></i></div><div class="passage-panel"></div><div class="passage-panel"></div><div class="passage-panel"></div></div>
+</body>
+</html>

@@ -1,9 +1,9 @@
 {% assign title = post.title %}
 
 <div class="list__item publication-inline__item">
-  <article class="archive__item" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  <article class="archive__item research-card" itemscope itemtype="http://schema.org/ScholarlyArticle">
     <h2 class="archive__item-title" itemprop="headline">
-      <span class="publication-inline__title">{{ title }}</span>
+      <a class="publication-inline__title" href="{{ post.url | relative_url }}">{{ title }}</a>
     </h2>
 
     {% if post.collection == 'publications' and post.venue %}
@@ -14,8 +14,9 @@
       <p><strong>Recommended citation:</strong> {{ post.citation }}</p>
     {% endif %}
 
-    <div class="publication-inline__content" itemprop="articleBody">
-      {{ post.content }}
+    <div class="publication-inline__content">
+      {{ post.excerpt | markdownify }}
+      <a class="research-card__action terminal-action" href="{{ post.url | relative_url }}"><span>阅读论文详情</span><b aria-hidden="true">↗</b></a>
     </div>
   </article>
 </div>

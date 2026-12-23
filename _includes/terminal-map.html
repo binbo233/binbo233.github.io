@@ -1,0 +1,21 @@
+<dialog id="site-map" class="site-map" aria-labelledby="map-title">
+  <header class="site-map__header"><div><p class="terminal-eyebrow">BINBO / NAVIGATION SYSTEM</p><h2 id="map-title">从这里，去往不同的我。</h2></div><button type="button" class="map-close" aria-label="关闭全站导览">×</button></header>
+  <div class="site-map__body">
+    <div class="navigation-dial" aria-label="选择主模块">
+      <svg class="dial-scale" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="184"/><circle cx="200" cy="200" r="171"/><circle cx="200" cy="200" r="122"/><path d="M200 1v36M200 363v36M1 200h36M363 200h36"/><circle class="dial-ticks" cx="200" cy="200" r="177"/></svg>
+      <div class="dial-gearing" aria-hidden="true"><i></i></div>
+      <div class="dial-pointer" aria-hidden="true"><i></i></div>
+      <div class="dial-center"><span>SELECT A CHAPTER</span><strong data-dial-title>关于我</strong><small data-dial-number>01 / PROFILE</small></div>
+      <button class="dial-enter" type="button">进入栏目 ↗</button>
+      {% for item in site.data.terminal.modules %}<a class="dial-stop" href="{{ item.url | relative_url }}" data-dial-index="{{ forloop.index0 }}" data-dial-title="{{ item.title }}" data-dial-label="{{ item.number }} / {{ item.english }}">{% include terminal-icon.html name=item.icon %}<span>{{ item.title }}</span></a>{% endfor %}
+      <p class="dial-caption">拖动圆环 / 滚轮选择 · 点击中央进入</p>
+    </div>
+    <nav class="site-tree" aria-label="完整内容结构">
+      {% for item in site.data.terminal.modules %}
+      <div class="site-tree__group"><a class="site-tree__parent" href="{{ item.url | relative_url }}"><span>{{ item.number }}</span>{{ item.title }}<small>{{ item.english }}</small>↗</a>
+        {% for child in item.children %}<a class="site-tree__child" href="{{ child.url | relative_url }}">{{ child.title }}</a>{% for leaf in child.children %}<a class="site-tree__leaf" href="{{ leaf.url | relative_url }}">↳ {{ leaf.title }}</a>{% endfor %}{% endfor %}
+      </div>
+      {% endfor %}
+    </nav>
+  </div>
+</dialog>

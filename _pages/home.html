@@ -1,0 +1,49 @@
+---
+layout: terminal
+title: "你好，我是 binbo"
+permalink: /
+---
+
+<section class="home-landscape" aria-labelledby="home-title">
+  <div class="landscape-grid" aria-hidden="true"></div>
+  <span class="landscape-coordinate" aria-hidden="true">NJU / NANJING · CHINA<br>OBSERVATION IN PROGRESS</span>
+  <div class="landscape-art" aria-hidden="true">
+    <img class="terrain-image is-active" src="{{ '/assets/terminal/art/site-02.webp' | relative_url }}" alt="">
+    <img class="terrain-image" src="{{ '/assets/terminal/art/site-01.webp' | relative_url }}" alt="" loading="lazy">
+    <img class="terrain-image" src="{{ '/assets/terminal/art/site-03.webp' | relative_url }}" alt="" loading="lazy">
+  </div>
+  <div class="home-introduction">
+    <p class="terminal-eyebrow"><span class="signal-mark"></span>WELCOME TO MY PERSONAL ARCHIVE</p>
+    <h1 id="home-title">BINBO<span class="wordmark-period">.</span></h1>
+    <p class="home-name">你好，我是 binbo<span>贡子淇 / Gong Ziqi</span></p>
+    <p class="home-description">欢迎来到我的个人网站。<br>这里将展示我的个人简介、论文成果、<br>项目经历与兴趣等内容。</p>
+    <button class="home-launch map-trigger" type="button" aria-haspopup="dialog" aria-controls="site-map">{% include terminal-icon.html name='compass' %}展开我的世界<span>↗</span></button>
+  </div>
+  <aside class="home-id-card">
+    <p>PERSONNEL FILE / 001</p>
+    <strong>一个学广告的人，<br>也在向技术走近。</strong>
+    {% include terminal-identity.html %}
+    <button class="profile-trigger" type="button" aria-haspopup="dialog" aria-controls="personal-pass">打开个人档案 {% include terminal-icon.html name='arrow' %}</button>
+  </aside>
+  <div class="home-terrain-controls"><span>沿线地景</span><button type="button" data-terrain="0" aria-pressed="true">01 海岸</button><button type="button" data-terrain="1" aria-pressed="false">02 雪线</button><button type="button" data-terrain="2" aria-pressed="false">03 台地</button><button class="terrain-inspect" type="button" aria-pressed="false">自由取景 ⤢</button></div>
+  <span class="home-art-note">地形视觉 · YHMX / CC BY-NC 4.0</span>
+</section>
+
+<nav class="home-chapters" aria-label="五个主模块">
+  {% for item in site.data.terminal.modules %}
+  <a class="home-chapter" href="{{ item.url | relative_url }}">
+    <span class="chapter-code">{{ item.number }} / {{ item.english }}</span>
+    <span class="chapter-title">{% include terminal-icon.html name=item.icon %}{{ item.title }}<span>↗</span></span>
+    <p>{{ item.summary }}</p>
+  </a>
+  {% endfor %}
+</nav>
+
+<section class="home-selection">
+  <header class="home-section-heading"><div><p class="terminal-eyebrow"><span class="signal-mark"></span>SELECTED WORK / 实习与创意</p><h2>把思考，做成看得见的事。</h2></div><a href="{{ '/projects/' | relative_url }}">全部项目 ↗</a></header>
+  <div class="home-project-grid">{% assign selected_work = site.portfolio | sort: 'portfolio_order' %}{% for post in selected_work %}
+    <a class="home-project" href="{{ post.url | relative_url }}"><div><img src="{{ post.header.teaser | relative_url }}" alt="{{ post.title }}" loading="lazy"><span>0{{ forloop.index }} / CASE FILE</span></div><h3>{{ post.title | split: '｜' | first }}</h3><p>{{ post.excerpt }}</p><span class="home-project__link">打开项目档案 ↗</span></a>
+  {% endfor %}</div>
+</section>
+
+<section class="home-ending"><p class="terminal-eyebrow">A NOTE TO MYSELF</p><blockquote>人的成长，往往在迎向风暴的瞬间完成。</blockquote><a href="{{ '/about/' | relative_url }}">继续了解我 ↗</a></section>

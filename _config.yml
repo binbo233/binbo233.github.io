@@ -188,6 +188,8 @@ exclude:
   - Rakefile
   - README
   - 实习产出
+  - 兴趣.docx
+  - 兴趣图集
   - tmp
   - vendor
 keep_files:

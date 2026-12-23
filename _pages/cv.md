@@ -17,7 +17,7 @@ redirect_from:
       <header class="cv-entry__header">
         <h3>上海沃德达彼思广告有限公司</h3>
         <span class="cv-entry__role">AE（客户执行）实习</span>
-        <time class="cv-entry__date" datetime="2024-07">2024.07–2024.08</time>
+        <time class="cv-entry__date" datetime="2024-06">2024.06–2024.08</time>
       </header>
       <p class="cv-entry__summary">“三得利”整合营销项目组，实习期间高效完成 KOL 营销以及甲方权益服务工作。</p>
       <ul class="cv-entry__list">
@@ -68,7 +68,7 @@ redirect_from:
         <span class="cv-entry__date">DOI: 10.1177/21674795251401208</span>
       </header>
       <p class="cv-entry__paper-title">When Dialogue Backfires: Economic Stratification and Engagement Paradoxes in English Premier League Clubs’ Dialogic Communication on X</p>
-      <p class="cv-entry__publication">Published in <em>Communication &amp; Sport</em>, 2025 · 中科院一区</p>
+      <p class="cv-entry__publication">Published in <em>Communication &amp; Sport</em>, <time datetime="2025">2025</time> · 中科院一区</p>
       <p>基于内容分析的量化方法，探究英超俱乐部的沟通策略对传播效果的影响；对研究问题与变量进行操作化，并完成样本帖子的内容分析与 <span class="cv-highlight">7000+</span> 条数据收集。</p>
     </article>
   </section>
@@ -80,7 +80,6 @@ redirect_from:
       <header class="cv-entry__header">
         <h3>南京大学党委宣传部融媒体中心</h3>
         <span class="cv-entry__role">采访、拍摄与后期制作</span>
-        <time class="cv-entry__date" datetime="2023-09">2023.09–2025.06</time>
       </header>
       <p>负责重大活动采访、拍摄、图片后期处理与视频剪辑，参与各类重大活动 <span class="cv-highlight">20+</span>。</p>
     </article>
@@ -89,7 +88,6 @@ redirect_from:
       <header class="cv-entry__header">
         <h3>南京大学南大招生小蓝鲸全媒体中心</h3>
         <span class="cv-entry__role">全媒体内容制作</span>
-        <time class="cv-entry__date" datetime="2023-09">2023.09–2024.09</time>
       </header>
       <p>多部门任职，积累从前期脚本撰写、中期拍摄与采访，到后期视频剪辑、图片处理的完整内容生产经验，参与各类活动 <span class="cv-highlight">10+</span>。</p>
     </article>
@@ -98,8 +96,10 @@ redirect_from:
   <section class="cv-section" aria-labelledby="cv-honor-title">
     <h2 id="cv-honor-title" class="cv-section__title">获得荣誉</h2>
     <article class="cv-entry cv-entry--honor">
-      <h3>南京大学人民奖学金二等奖（20%）</h3>
-      <p>2023 年、2024 年、2025 年连续三年获得。</p>
+      <h3>南京大学人民奖学金二等奖（20%），<time datetime="2023">2023 年</time>、<time datetime="2024">2024 年</time>、<time datetime="2025">2025 年</time>连续三年获得。</h3>
+    </article>
+    <article class="cv-entry cv-entry--honor">
+      <h3>南京大学学业奖学金一等奖，<time datetime="2026">2026 年度</time>获得。</h3>
     </article>
   </section>
 </div>

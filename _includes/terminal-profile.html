@@ -1,0 +1,28 @@
+<dialog id="personal-pass" class="personal-pass" aria-labelledby="pass-title">
+  <header class="pass-header"><div><p class="terminal-eyebrow">BINBO / PERSONNEL FILE</p><h2 id="pass-title">屏幕这一端的我。</h2></div><button class="pass-close" type="button" aria-label="关闭个人档案">×</button></header>
+  <div class="pass-layout">
+    <div class="pass-stage">
+      <svg class="pass-lanyards" aria-hidden="true"><path data-cord="0"/><path data-cord="1"/></svg>
+      <div class="pass-carrier">
+        <div class="pass-sleeve" tabindex="0" role="button" aria-label="个人证件，点击翻面或拖动" aria-pressed="false">
+          <div class="pass-face pass-front">
+            <div class="pass-slot"></div><span class="pass-label">NANJING UNIVERSITY / PERSONAL ARCHIVE</span>
+            <div class="pass-monogram" aria-hidden="true">b.</div>
+            <div class="pass-person"><strong>贡子淇</strong><span>GONG ZIQI / BINBO</span></div>
+            <div class="pass-landscape"><img src="{{ '/assets/terminal/art/site-02.webp' | relative_url }}" alt="" aria-hidden="true"></div>
+            <div class="pass-front-foot"><span>广告学 → 数字营销</span><b>001</b></div>
+          </div>
+          <div class="pass-face pass-back" aria-hidden="true">
+            <div class="pass-slot"></div><span class="pass-label">KEEP CURIOUS / KEEP GOING</span>
+            <div class="pass-orbit" aria-hidden="true"><i></i><b>BINBO</b></div>
+            <p>人的成长，往往在迎向风暴的瞬间完成。</p>
+            <span class="pass-back-note">生于丹阳，求学南大。<br>在文字、创意与技术之间，<br>慢慢找到自己的方向。</span>
+            <div class="pass-barcode" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+      <p class="pass-hint">拖一下，松开。也可以点它翻面。</p>
+    </div>
+    <div class="pass-information"><p class="terminal-eyebrow">01 / A LITTLE ABOUT ME</p><h3>你好，我是 binbo。</h3><p>一个学广告的人，也在向技术走近。<br>喜欢文字、创意，以及把想法做出来的过程。</p>{% include terminal-identity.html %}<div class="pass-actions"><button class="pass-flip" type="button">翻到背面 ↻</button><a href="{{ '/about/' | relative_url }}">完整个人介绍 ↗</a></div></div>
+  </div>
+</dialog>

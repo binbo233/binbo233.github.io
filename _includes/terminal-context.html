@@ -1,0 +1,10 @@
+{% assign terminal_id = 'home' %}
+{% if page.url contains '/about' %}{% assign terminal_id = 'about' %}
+{% elsif page.url contains '/publications' or page.collection == 'publications' %}{% assign terminal_id = 'publications' %}
+{% elsif page.url contains '/projects' or page.url contains '/reading/' or page.collection == 'portfolio' %}{% assign terminal_id = 'projects' %}
+{% elsif page.url contains '/cv' %}{% assign terminal_id = 'cv' %}
+{% elsif page.url contains '/interests' %}{% assign terminal_id = 'interests' %}
+{% elsif page.url != '/' %}{% assign terminal_id = 'utility' %}{% endif %}
+{% assign terminal_module = site.data.terminal.modules | where: 'id', terminal_id | first %}
+{% assign terminal_is_detail = false %}
+{% if terminal_module and page.url != terminal_module.url %}{% assign terminal_is_detail = true %}{% endif %}

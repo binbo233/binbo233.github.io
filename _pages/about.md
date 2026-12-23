@@ -1,6 +1,6 @@
 ---
-permalink: /
-title: "你好，我是 binbo"
+permalink: /about/
+title: "关于我"
 author_profile: true
 ---
 

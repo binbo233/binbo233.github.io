@@ -1,0 +1,8 @@
+<div class="identity-facts">
+  <div class="identity-education">{{ site.author.bio }}</div>
+  <p>{% include terminal-icon.html name='location' %}<span>{{ site.author.location }}</span></p>
+  <div class="identity-links">
+    <a href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener">{% include terminal-icon.html name='github' %}<span>GitHub</span><small>↗</small></a>
+    <a href="{{ site.author.orcid }}" target="_blank" rel="noopener"><span class="orcid-icon" aria-hidden="true">iD</span><span>ORCID</span><small>↗</small></a>
+  </div>
+</div>

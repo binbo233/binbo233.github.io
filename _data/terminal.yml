@@ -1,0 +1,68 @@
+modules:
+  - id: about
+    number: "01"
+    title: 关于我
+    english: PROFILE
+    url: /about/
+    icon: profile
+    summary: 从江苏丹阳到南京大学，认识屏幕这一端的 binbo。
+    children:
+      - title: 个人介绍与日常
+        url: /about/
+  - id: publications
+    number: "02"
+    title: 论文
+    english: RESEARCH
+    url: /publications/
+    icon: research
+    summary: 从七千多条帖子出发，理解对话、传播与人的参与。
+    children:
+      - title: When Dialogue Backfires
+        url: /publications/when-dialogue-backfires-epl/
+  - id: projects
+    number: "03"
+    title: 项目
+    english: SELECTED WORK
+    url: /projects/
+    icon: projects
+    summary: 从文化洞察到创意表达，把做过的事整理成可追溯的作品。
+    children:
+      - title: 爱慕「一缕金」
+        url: /projects/2025-09-30-aimer-lucky/
+        children:
+          - title: 祝祷相关洞察 · 在线阅读
+            url: /reading/aimer-prayer-research/
+      - title: 中华薪火
+        url: /projects/2025-09-30-china-spark/
+      - title: 三得利乌龙茶
+        url: /projects/2024-08-31-suntory-kol/
+  - id: cv
+    number: "04"
+    title: 简历
+    english: EXPERIENCE
+    url: /cv/
+    icon: cv
+    summary: 实习、论文、校园实践与获得的荣誉，一份持续更新的经历档案。
+    children:
+      - title: 实习经历
+        url: /cv/#cv-internship-title
+      - title: 论文
+        url: /cv/#cv-publication-title
+      - title: 在校经历
+        url: /cv/#cv-campus-title
+      - title: 获得荣誉
+        url: /cv/#cv-honor-title
+  - id: interests
+    number: "05"
+    title: 兴趣
+    english: AFTER HOURS
+    url: /interests/
+    icon: interests
+    summary: 捣鼓 AI，在游戏里走远，让一些情绪留在古风音乐里。
+    children:
+      - title: AI · 动手实验
+        url: /interests/ai/
+      - title: 游戏 · 另一个世界
+        url: /interests/games/
+      - title: 古风音乐 · 歌与画面
+        url: /interests/music/
