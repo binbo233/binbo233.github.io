@@ -229,6 +229,31 @@ viewer?.addEventListener('keydown', event => {
   if (event.key === 'ArrowRight' && imageIndex < gallery.length - 1) { event.preventDefault(); displayImage(imageIndex + 1); }
 });
 
+/* === Suntory activity images; paging is controlled by the reader. === */
+document.querySelectorAll('[data-suntory-carousel]').forEach(carousel => {
+  const slides = [...carousel.querySelectorAll('[data-suntory-slide]')];
+  const previous = carousel.querySelector('[data-suntory-previous]');
+  const next = carousel.querySelector('[data-suntory-next]');
+  let selected = 0;
+  const show = index => {
+    selected = Math.max(0, Math.min(slides.length - 1, index));
+    slides.forEach((slide, i) => { slide.hidden = i !== selected; });
+    carousel.querySelector('[data-suntory-count]').textContent = `${String(selected + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    previous.disabled = selected === 0;
+    next.disabled = selected === slides.length - 1;
+  };
+  previous.addEventListener('click', () => show(selected - 1));
+  next.addEventListener('click', () => show(selected + 1));
+  carousel.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      show(selected + (event.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
+  carousel.querySelector('[data-suntory-controls]').hidden = false;
+  show(0);
+});
+
 /* === Staggered reveal from frontend-slides, adapted to long-form reading. === */
 if (!reduced && 'IntersectionObserver' in window) {
   const reveal = new IntersectionObserver(entries => entries.forEach(entry => {

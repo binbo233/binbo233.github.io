@@ -52,6 +52,8 @@ modules:
         url: /cv/#cv-campus-title
       - title: 获得荣誉
         url: /cv/#cv-honor-title
+      - title: 技能情况
+        url: /cv/#cv-skills-title
   - id: interests
     number: "05"
     title: 兴趣

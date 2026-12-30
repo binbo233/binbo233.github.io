@@ -290,6 +290,81 @@
   margin-top: 1.25em;
 }
 
+.suntory-output-grid {
+  display: grid;
+  /* 0.56 × the poster's 3:4 ratio gives the notes' 21:50 ratio. */
+  grid-template-columns: minmax(0, 0.56fr) minmax(0, 1fr);
+  gap: 1.25em;
+  align-items: start;
+  margin-top: 1.25em;
+}
+
+.suntory-output-grid .portfolio-figure {
+  margin: 0;
+}
+
+.suntory-notes-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  aspect-ratio: 21 / 50;
+}
+
+.suntory-notes-stage > img {
+  width: auto;
+  height: calc((100% - 8px) * 0.31);
+  object-fit: contain;
+}
+
+.suntory-cover-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  width: auto;
+  height: calc((100% - 8px) * 0.69);
+  aspect-ratio: 3 / 5;
+  gap: 6px;
+}
+
+.suntory-cover-grid img {
+  height: 100%;
+  object-fit: contain;
+  background: #fff;
+}
+
+.suntory-carousel [data-suntory-slide] > img {
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+}
+
+.suntory-carousel__controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-top: 16px;
+}
+
+.suntory-carousel__controls button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--global-border-color);
+}
+
+.suntory-carousel__controls button:hover:not(:disabled) {
+  background: var(--yellow);
+}
+
+.suntory-carousel__controls button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.suntory-carousel__controls span {
+  font: 400 11px var(--mono);
+}
+
 .portfolio-case blockquote {
   max-width: 54rem;
   margin: 1.5em 0;
@@ -435,7 +510,8 @@
 
 @media (max-width: 800px) {
   .portfolio-grid,
-  .portfolio-media-grid {
+  .portfolio-media-grid,
+  .suntory-output-grid {
     grid-template-columns: 1fr;
   }
 

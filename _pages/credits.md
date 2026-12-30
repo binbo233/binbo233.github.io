@@ -13,7 +13,7 @@ permalink: /credits/
 
 ## 字体
 
-Anybody、Martian Mono 与 Noto Sans SC（项目中的 Field SC 字体子集）取自 YHMX 随附字体，按 SIL Open Font License 1.1 使用。完整字体许可保留在 `assets/terminal/licenses/` 中。
+Anybody、Martian Mono 取自 YHMX 随附字体。Noto Sans SC 使用完整可变字库，并保留 Field SC 作为站内字体名称，避免原子集缺字导致字体混用。以上字体均按 SIL Open Font License 1.1 使用，完整字体许可保留在 `assets/terminal/licenses/` 中。
 
 ## 原始模板
 

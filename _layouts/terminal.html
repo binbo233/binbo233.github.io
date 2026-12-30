@@ -8,7 +8,19 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="{{ '/images/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ '/assets/css/terminal.css' | relative_url }}">
-  <link rel="preload" href="{{ '/assets/terminal/fonts/field-sc.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/terminal/fonts/noto-sans-sc-full.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/terminal/fonts/anybody.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/terminal/fonts/martian-mono.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <script>
+    if (document.fonts) {
+      document.documentElement.classList.add('fonts-loading');
+      Promise.allSettled([
+        document.fonts.load('400 16px "Field SC"'),
+        document.fonts.load('850 16px "Anybody"'),
+        document.fonts.load('400 16px "Martian"')
+      ]).then(function () { document.documentElement.classList.remove('fonts-loading'); });
+    }
+  </script>
   <script>try { var passage = JSON.parse(sessionStorage.getItem('binbo-passage')); if (passage && Date.now() - passage.time < 8000 && passage.path === location.pathname) { document.documentElement.dataset.arrival = passage.kind; } sessionStorage.removeItem('binbo-passage'); } catch (e) { /* Navigation also works without storage. */ }</script>
   <script type="module" src="{{ '/assets/terminal/site.js' | relative_url }}"></script>
 </head>

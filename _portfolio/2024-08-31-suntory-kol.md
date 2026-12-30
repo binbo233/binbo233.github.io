@@ -1,6 +1,6 @@
 ---
 title: "三得利乌龙茶｜脚本、brief 与权益核对"
-excerpt: "三项并行的客户执行工作：为小红书 CITY KOL/KOC 修改脚本、策划宝可梦联名活动 brief，并核对节目植入中的品牌权益。"
+excerpt: "三项并行的客户执行工作：为小红书超好吃 CITY KOL/KOC 修改脚本、策划宝可梦联名活动 brief，并核对节目植入中的品牌权益。"
 collection: portfolio
 date: 2024-08-31
 portfolio_order: 3
@@ -27,17 +27,44 @@ tags:
   <section class="portfolio-section">
     <p class="portfolio-section__index">01 / KOL &amp; KOC 图文脚本</p>
     <h2>把产品要求写进内容，而不是贴在内容外面。</h2>
-    <p>这一条工作线对应三得利与小红书 CITY 的联动活动。我需要为 KOL/KOC 撰写或修改图文脚本：一边保留达人原本的语气和生活场景，一边检查三得利乌龙茶的产品元素、活动信息、门店/打卡机制、品牌账号和必带话题是否完整。脚本交付前，还要逐项确认产品露出和标签要求有没有真正落到文字与画面里。</p>
+    <p>这一条工作线对应三得利与小红书超好吃 CITY 的联动活动。我需要为 KOL/KOC 撰写或修改图文脚本：一边保留达人原本的语气和生活场景，一边检查三得利乌龙茶的产品元素、活动信息、门店/打卡机制、品牌账号和必带话题是否完整。脚本交付前，还要逐项确认产品露出和标签要求有没有真正落到文字与画面里。</p>
     <blockquote>“跟着三得利来 citywalk 一下”<br>“三得利乌龙茶 city 活动”<br>“#三得利乌龙茶　#超好吃 city　#战术性喝茶指南”</blockquote>
-    <div class="portfolio-media-grid">
-      <figure class="portfolio-figure">
-        <img src="/images/portfolio/suntory-city-script-sisi.png" alt="三得利与小红书 CITY 联动活动图文脚本页面">
-        <figcaption>脚本校对页面：检查产品卖点、活动路径、产品标签与必带话题是否同时出现。</figcaption>
+    <div class="suntory-output-grid">
+      <figure class="portfolio-figure suntory-output-grid__notes">
+        <div class="suntory-notes-stage">
+          <div class="suntory-cover-grid">
+            <img src="{{ '/images/portfolio/suntory-KOL-02.png' | relative_url }}" alt="指导 KOL 产出的小红书笔记封面一" loading="lazy">
+            <img src="{{ '/images/portfolio/suntory-KOL-03.png' | relative_url }}" alt="指导 KOL 产出的小红书笔记封面二" loading="lazy">
+            <img src="{{ '/images/portfolio/suntory-KOL-04.png' | relative_url }}" alt="指导 KOL 产出的小红书笔记封面三" loading="lazy">
+            <img src="{{ '/images/portfolio/suntory-KOL-05.png' | relative_url }}" alt="指导 KOL 产出的小红书笔记封面四" loading="lazy">
+          </div>
+          <img src="{{ '/images/portfolio/suntory-KOL-01.png' | relative_url }}" alt="指导 KOL 产出的小红书笔记完整界面，包含图文内容及互动数据" loading="lazy">
+        </div>
+        <figcaption>上方为指导 KOL 完成的四篇小红书笔记封面，下方为实际发布的完整笔记界面：从内容共创到发布前审核，让产品卖点、活动信息与自然表达一起落地。点击图片可查看大图。</figcaption>
       </figure>
-      <figure class="portfolio-figure">
-        <img src="/images/portfolio/suntory-city-script-feifeiyang.png" alt="三得利超好吃 CITY 联动活动另一份图文脚本页面">
-        <figcaption>另一份达人脚本：在保留个人表达的同时，补齐打卡、抽奖、产品和门店信息。</figcaption>
-      </figure>
+      <div class="suntory-carousel" data-suntory-carousel role="region" aria-roledescription="轮播图" aria-label="三得利与小红书超好吃 CITY 官方活动图">
+        <figure class="portfolio-figure" data-suntory-slide role="group" aria-label="第 1 张，共 4 张">
+          <img src="{{ '/images/portfolio/👀今天你战术性喝茶了吗_1_SUNTORY 三得利_来自小红书网页版.jpg' | relative_url }}" alt="三得利与小红书超好吃 CITY 官方活动图一：以茶会友，寻找喝茶好搭子" loading="lazy">
+          <figcaption>品牌官方发布的活动图 01：以“战术性喝茶”为主题，建立产品与城市生活场景的联系。</figcaption>
+        </figure>
+        <figure class="portfolio-figure" data-suntory-slide role="group" aria-label="第 2 张，共 4 张">
+          <img src="{{ '/images/portfolio/👀今天你战术性喝茶了吗_2_SUNTORY 三得利_来自小红书网页版.jpg' | relative_url }}" alt="三得利与小红书超好吃 CITY 官方活动图二：集章打卡与发笔记领礼机制" loading="lazy">
+          <figcaption>品牌官方发布的活动图 02：集章打卡、关注账号、发布笔记和领取礼物的具体机制，也是达人内容审核时需要核对的信息。</figcaption>
+        </figure>
+        <figure class="portfolio-figure" data-suntory-slide role="group" aria-label="第 3 张，共 4 张">
+          <img src="{{ '/images/portfolio/👀今天你战术性喝茶了吗_3_SUNTORY 三得利_来自小红书网页版.jpg' | relative_url }}" alt="三得利与小红书超好吃 CITY 官方活动图三：合作门店与城市打卡路线" loading="lazy">
+          <figcaption>品牌官方发布的活动图 03：合作门店与打卡路线，为达人实地探店及笔记中的活动路径提供信息参照。</figcaption>
+        </figure>
+        <figure class="portfolio-figure" data-suntory-slide role="group" aria-label="第 4 张，共 4 张">
+          <img src="{{ '/images/portfolio/👀今天你战术性喝茶了吗_4_SUNTORY 三得利_来自小红书网页版.jpg' | relative_url }}" alt="三得利与小红书超好吃 CITY 官方活动图四：活动周边礼品展示" loading="lazy">
+          <figcaption>品牌官方发布的活动图 04：活动周边礼品，审核时需确认笔记中的礼品名称与权益信息准确完整。</figcaption>
+        </figure>
+        <div class="suntory-carousel__controls" data-suntory-controls hidden>
+          <button type="button" data-suntory-previous aria-label="上一张活动图">←</button>
+          <span data-suntory-count aria-live="polite" aria-atomic="true">01 / 04</span>
+          <button type="button" data-suntory-next aria-label="下一张活动图">→</button>
+        </div>
+      </div>
     </div>
     <p class="portfolio-case__closing">这项工作的难点，是在“像一个真实的人在分享”和“客户要求不能漏”之间找到平衡。脚本不是越像广告越好，而是要让产品要求自然进入内容的节奏。</p>
   </section>
